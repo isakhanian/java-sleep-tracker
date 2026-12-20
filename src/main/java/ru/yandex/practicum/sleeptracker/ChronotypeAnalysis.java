@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -12,7 +13,7 @@ public class ChronotypeAnalysis implements Function<List<SleepingSession>, Sleep
     public SleepAnalysisResult<Chronotype> apply(List<SleepingSession> sessions) {
         Map<Chronotype, Long> counts = NightPeriods.dates(sessions)
                 .map(date -> classifyNight(sessions, date))
-                .filter(type -> type != null)
+                .filter(Objects::nonNull)
                 .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
 
         long owls = counts.getOrDefault(Chronotype.OWL, 0L);
